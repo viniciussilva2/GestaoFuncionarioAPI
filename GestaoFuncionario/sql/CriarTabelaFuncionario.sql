@@ -1,0 +1,32 @@
+IF DB_ID(N'DB_GESTAOFUNCIONARIOS') IS NULL
+BEGIN
+    CREATE DATABASE [DB_GESTAOFUNCIONARIOS];
+END;
+GO
+
+USE [DB_GESTAOFUNCIONARIOS];
+GO
+
+IF OBJECT_ID(N'dbo.Funcionario', N'U') IS NULL
+BEGIN
+	CREATE TABLE dbo.Funcionario
+	(
+		IdFuncionario INT IDENTITY(1,1) NOT NULL
+			CONSTRAINT PK_Funcionario PRIMARY KEY,
+		Nome NVARCHAR(150) NOT NULL,
+		SenhaHash NVARCHAR(500) NOT NULL,
+		Email NVARCHAR(256) NOT NULL,
+		Telefone NVARCHAR(30) NULL,
+		Perfil VARCHAR(20) NOT NULL,
+		Ativo BIT NOT NULL
+			CONSTRAINT DF_Funcionario_Ativo DEFAULT (1),
+		DataCadastro DATETIMEOFFSET(0) NOT NULL
+			CONSTRAINT DF_Funcionario_DataCadastro DEFAULT (SYSDATETIMEOFFSET()),
+		DataAtualizacao DATETIMEOFFSET(0) NULL,
+		CONSTRAINT CK_Funcionario_Perfil
+			CHECK (Perfil IN ('Administrador', 'Comum'))
+	);
+
+	CREATE UNIQUE INDEX UX_Funcionario_Email ON dbo.Funcionario (Email);
+END;
+GO
