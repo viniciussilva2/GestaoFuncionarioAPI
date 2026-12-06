@@ -110,6 +110,15 @@ public class FuncionarioRepository(IConfiguration configuration) : IFuncionarioR
         return await command.ExecuteNonQueryAsync() == 1;
     }
 
+    public async Task<int> RemoverTodosAsync()
+    {
+        const string sql = "DELETE FROM dbo.Funcionario";
+        await using var connection = new SqlConnection(_connectionString);
+        await using var command = new SqlCommand(sql, connection);
+        await connection.OpenAsync();
+        return await command.ExecuteNonQueryAsync();
+    }
+
     public async Task<bool> AtualizarSenhaAsync(int id, string senhaHash)
     {
         const string sql = "UPDATE dbo.Funcionario SET SenhaHash = @SenhaHash, DataAtualizacao = SYSDATETIMEOFFSET() WHERE IdFuncionario = @IdFuncionario AND Ativo = 1";

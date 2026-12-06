@@ -10,5 +10,6 @@ public interface IFuncionarioRepository
     Task<int> CriarAsync(Funcionario funcionario);
     Task<bool> AtualizarAsync(Funcionario funcionario);
     Task<bool> RemoverAsync(int id);
+    Task<int> RemoverTodosAsync();
     Task<bool> AtualizarSenhaAsync(int id, string senhaHash);
 }

@@ -45,6 +45,17 @@ public class FuncionarioService(IFuncionarioRepository repository)
         };
     }
 
+    public async Task<RemoverTodosFuncionariosResponse> RemoverTodosFuncionariosAsync()
+    {
+        var quantidadeRemovida = await repository.RemoverTodosAsync();
+        return new RemoverTodosFuncionariosResponse
+        {
+            Sucesso = true,
+            QuantidadeRemovida = quantidadeRemovida,
+            Mensagem = quantidadeRemovida == 0 ? "Nenhum funcionário encontrado para remover." : "Funcionários removidos com sucesso."
+        };
+    }
+
     public async Task<AtualizarFuncionarioResponse> AtualizarFuncionarioAsync(int id, FuncionarioAtualizacaoRequest request)
     {
         var funcionario = await repository.ObterPorIdAsync(id);

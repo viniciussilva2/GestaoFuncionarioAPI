@@ -48,4 +48,12 @@ public class FuncionarioController(FuncionarioService funcionarioService) : Cont
         var resultado = await funcionarioService.RemoverFuncionarioAsync(id);
         return resultado.Sucesso ? Ok(resultado) : NotFound(resultado);
     }
+
+    [HttpDelete("RemoverTodosFuncionarios")]
+    [Authorize(Roles = "Administrador")]
+    public async Task<ActionResult<RemoverTodosFuncionariosResponse>> RemoverTodosFuncionarios()
+    {
+        var resultado = await funcionarioService.RemoverTodosFuncionariosAsync();
+        return Ok(resultado);
+    }
 }
