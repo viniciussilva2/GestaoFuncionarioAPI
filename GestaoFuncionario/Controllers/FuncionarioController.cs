@@ -22,6 +22,12 @@ public class FuncionarioController(FuncionarioService funcionarioService) : Cont
     [HttpGet("ObterFuncionarioPorId/{id:int}")]
     public async Task<ActionResult<ObterFuncionarioPorIdResponse>> ObterFuncionarioPorId(int id)
     {
+
+        if (id == 0)
+        {
+            return BadRequest(new { mensagem = "O ID do funcionário deve ser maior que zero." });   
+        }
+
         var resultado = await funcionarioService.ObterFuncionarioPorIdAsync(id);
         return resultado.Funcionario is null ? NotFound(resultado) : Ok(resultado);
     }
@@ -30,8 +36,13 @@ public class FuncionarioController(FuncionarioService funcionarioService) : Cont
     [Authorize(Roles = "Administrador")]
     public async Task<ActionResult<AtualizarFuncionarioResponse>> AtualizarFuncionario(int id, [FromBody] FuncionarioAtualizacaoRequest request)
     {
-        try
+        if (id == 0)
         {
+            return BadRequest(new { mensagem = "O ID do funcionário deve ser maior que zero." });
+        }
+
+        try
+        {   
             var resultado = await funcionarioService.AtualizarFuncionarioAsync(id, request);
             return resultado.Funcionario is null ? NotFound(resultado) : Ok(resultado);
         }
