@@ -16,6 +16,12 @@ public class FuncionarioController(FuncionarioService funcionarioService) : Cont
     public async Task<ActionResult<ObterFuncionariosResponse>> ObterFuncionarios()
     {
         var resultado = await funcionarioService.ObterFuncionariosAsync();
+
+        if (resultado == null || resultado.Funcionarios.Count == 0)
+        {
+            return NotFound(new { mensagem = "Nenhum funcionário encontrado." });
+        }
+
         return Ok(resultado);
     }
 
@@ -25,7 +31,7 @@ public class FuncionarioController(FuncionarioService funcionarioService) : Cont
 
         if (id == 0)
         {
-            return BadRequest(new { mensagem = "O ID do funcionário deve ser maior que zero." });   
+            return BadRequest(new { mensagem = "O ID do funcionário deve ser maior que zero." });
         }
 
         var resultado = await funcionarioService.ObterFuncionarioPorIdAsync(id);
@@ -42,7 +48,7 @@ public class FuncionarioController(FuncionarioService funcionarioService) : Cont
         }
 
         try
-        {   
+        {
             var resultado = await funcionarioService.AtualizarFuncionarioAsync(id, request);
             return resultado.Funcionario is null ? NotFound(resultado) : Ok(resultado);
         }
